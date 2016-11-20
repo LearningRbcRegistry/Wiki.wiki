@@ -202,7 +202,7 @@ It is generated usually on the server where the certificate is installed and con
 - IP to Host Name = Inverted resolution
 - DNS Resolving can be seen as a tree (first point is root server) with up to 127 levels
 
- ![DNS.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/webprinciples/ "")
+ ![DNS.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/webprinciples/DNS.png "")
  
 - 13 [root servers](http://www.root-servers.org/), they contain the address of first level DNS Server (.com / .fr / .edu...). some of them uses [Anycast](https://en.wikipedia.org/wiki/Anycast) (lot of DNS Servers shares the same IP) since recent Hacker attacks.
 - Lot of local caches exists before to call a real DNS server. Your internet provider is handling Cache on its own local. So if 2 users from SFR are asking for the same URL, this is going very fast.
