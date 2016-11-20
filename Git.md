@@ -66,7 +66,7 @@ ___
 -
 **c.	File referencment in git (delta storage), based on pointer references**
 
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/git/pointer.png" width="450" height="250" />
+![](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/git/pointer.png)
 
 -
 **c.	Git vs SVN**
@@ -95,7 +95,7 @@ Git store an object name “commit” {pointer to the indexed snapshot, name of 
 **Example:**
 
 First commit in my project with 3 files:
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/git/commit.png" width="450" height="250" />
+<img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/git/commit.png" width="450" height="250" />
 
 _New commit? New pointer to last commit…_
 
@@ -103,7 +103,7 @@ A git branch is only a file containing the characters of the SHA-1 fingerprint o
 
 ###<a id="chapter-4">4. git structure and life cycle]</a>###   
 
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/git/structure.png" width="450" height="250" />
+<img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/git/structure.png" width="450" height="250" />
 
 ###<a id="chapter-5">5. How it works, a first project]</a>###   
 
