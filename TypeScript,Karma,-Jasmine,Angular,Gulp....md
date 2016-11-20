@@ -12,22 +12,22 @@ Through a new -light- version of the petStore:
 
 - Start a new project in WebStorm:
 
-![1.png](C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/angularandco/1.png "")
+![1.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/angularandco/1.png "")
  
 - Create the following structure:
 
-![1.png](C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/angularandco/2.png "")
+![1.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/angularandco/2.png "")
 
 - - init the NPM project
 
-![1.png](C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/angularandco/3.png "")
+![1.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/angularandco/3.png "")
 
-![1.png](C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/angularandco/4.png "")
+![1.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/angularandco/4.png "")
 
 this create the project. A [Package.json](https://docs.npmjs.com/files/package.json "") is now available
 
 
-![1.png](C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/angularandco/5.png "")
+![1.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/angularandco/5.png "")
 
 -	Create 3 files on the root path of the project:
     -	gulpfile.js		-> contains the task that you will automate in order to package your webapp
@@ -71,7 +71,7 @@ this create the project. A [Package.json](https://docs.npmjs.com/files/package.j
 -	Now, let’s go for implementation of our small application:
     -	Create the following project structure:
 
-![1.png](C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/angularandco/6.png "")
+![1.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/angularandco/6.png "")
 
 -	On “src/app” root path, create you routing module
     -	app.module.ts
