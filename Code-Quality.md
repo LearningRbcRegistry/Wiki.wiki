@@ -52,7 +52,7 @@ ___
 
 -
 
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/codereview.png" width="450" height="250" />
+<img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/codereview.png" width="450" height="250" />
 
 
 ###<a id="chapter-2">   [2. Why it's important](#chapter-2)</a>  ###
@@ -131,7 +131,7 @@ How many percent of code is executed while automated tests are running.		Helps o
 
 ###<a id="chapter-7">   [7. Agile test pyramid ](#chapter-7)</a>###
 
-  <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/agiletestpyram.jpg" width="600"        height="300" />
+  <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/agiletestpyram.jpg" width="600"        height="300" />
 
 ###<a id="chapter-8">   [8. Sonar as a product ](#chapter-8)</a>###
 
@@ -154,7 +154,7 @@ In the lab, jenkins is on xl15srv0008 and sonar is configured in the settings.xm
 -	The server is launched locally with  sonar\bin\windows-x86-64\StartSonar.bat
 -	In the maven settings, add the following in the maven settings:
 
-  <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/pluginMaven.png" width="500"        height="200" />
+  <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/pluginMaven.png" width="500"        height="200" />
 
 -    Add the following in the wished pom:
 
@@ -163,14 +163,14 @@ In the lab, jenkins is on xl15srv0008 and sonar is configured in the settings.xm
 -	Mvn sonar:sonar: results are builds and published to sonar
 -	Another option is to configure the pom to do it automatically during the verification step:
 
-  <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/plugin3.png" />
+  <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/plugin3.png" />
     
 -	Another option is to configure the pom to do it automatically during the verification step:
 
 ###<a id="chapter-9">   [9. Maven jacoco plugin ](#chapter-9)</a>###
 
 -	It’s a code coverage plugin.
--	How to use : [Pom Exemple](C:\Users\antoine\Desktop\LABTRAINING\ListDocs\codeQuality\pomExempleJacoco.xml "")
+-	How to use : [Pom Exemple](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/pomExempleJacoco.xml "")
 -    In the attached pom files we say to generate reports in the jacoco output folder (destFile, destData).
 -	The reports are available in the site folder
 -	CoveredRatio indicates the mimimum of covering requested in order to make the build in success. (0.15 = 15%)
@@ -183,7 +183,7 @@ mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent install -Dmaven.test.fail
 ```
 -	The generated report is like the following:
 
-  <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/jacoco.png" width="500"        height="200" />
+  <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/jacoco.png" width="500"        height="200" />
 
 
 ###<a id="chapter-10">   [10. JsHint for SublimeText ](#chapter-10)</a>###
@@ -194,7 +194,7 @@ mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent install -Dmaven.test.fail
     -	Ctrl shift P: 	package control install package 
     -	Set node path. Ctrl shift P: set node path (in the file update the path)
     
-  <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/jsHint.png" />
+  <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/jsHint.png" />
 
 
 ###<a id="chapter-11">   [11. SonarLint for Eclipse ](#chapter-11)</a>###
@@ -203,7 +203,7 @@ mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent install -Dmaven.test.fail
 -    Via The Eclipse Marketplace, search and install EclEmma Java Code Coverage.
 -    As a result, you will be able to check if your code coverage of unit tests is respecting your standards.. And you can still (coverage configurations) exclude wished files from the coverage run):
 
-  <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/SonarLint.png"  />
+  <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/SonarLint.png"  />
 
 
 ###<a id="chapter-12">   [12. References ](#chapter-12)</a>###
