@@ -123,7 +123,7 @@ A git branch is only a file containing the characters of the SHA-1 fingerprint o
 </tr>
 <tr>
     <td>git add *</td>
-    <td>Add the content of my project in staging</td>
+    <td>Add the wished file(s)content of my project in staging<br>. for all files, -f to force all files</td>
 </tr>
 <tr>
     <td>Git status</td>
