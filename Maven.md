@@ -1,4 +1,4 @@
-#Maven-   
+#Maven 
 **Antoine Bour / Oct 16***
 
 ### <a href="#chapter-1">1. The Maven Concept        
