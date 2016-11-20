@@ -36,26 +36,26 @@ mvn archetype:generate -DgroupId=com.mycompany.app -DartifactId=my-app -Darchety
 -
 Result :
 
- <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/1.png" />
+ <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/1.png" />
 
 -	a pom file has been created
 -	A project structure respecting the common standards is now available
 -	The developer can start to work..
 The Project Object Model files contains all informations about my project:
 
- <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/2.png" />
+ <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/2.png" />
 
 -	Now, I want more: [What's the lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html "")?
 -	My root need is to compile and launch my project:
 
- <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/3.png" />
+ <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/3.png" />
 
 -	By the way I have to test it: Same command from “test” folder with Classpath update in order to include the missing library.
 -	After that I need to make it independent.
 -	At the end, I have to publish it.
 
 	Maven can help to do that very easily: The lifeCycle:
- <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/4.png" />
+ <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/4.png" />
 
 
 My first need is only to compile the code:
@@ -63,7 +63,7 @@ My first need is only to compile the code:
 -	What you used before: 	javac …... with a lot of setup to do it for respecting standards
 -	What you have to use now: 	.  The result is the following:
 
- <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/5.png" />
+ <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/5.png" />
 
 
 Thas was my first step. In one cmd, maven facilitates the build. But this is only a small part of my need. In fact, In this example, we have called a plugin goal.
@@ -89,7 +89,7 @@ A lifecycle is made of Phases. During the compile phases I use the compiler Plug
     <td>validate</td>    
     <td>validate the project is correct and all necessary information is available</td>    
     <td>If a important tag is missing in the POM (like artifactId), this will fail :<br><br>
-        <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/6.png" />
+        <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/6.png" />
        
         mvn help:describe -Dcmd=validate
 
@@ -164,7 +164,7 @@ It's a project (jar, binary..) uniquely identified by a group Id and an artifact
 #####<a id="chapter-3d">d. What is a Repository, How it works</a>
 
 
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/7.png" />
+<img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/7.png" />
 
 Your local repository is defined in settings.xml (config file from maven) (often C:\Users\userName\.m2\repository)
 The remote enterprise Repository is https://rbcis-sf.fg.rbc.com/artifactory/
@@ -245,13 +245,13 @@ The whole project is available here: <span style="color:red"> push it on git. </
 <br>    non-blocking tests)
 <br>-    To see the dependencies of a project : mvn dependency:tree
 </td>
-<td rowspan=2><img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/8.png" height="50%" />
+<td rowspan=2><img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/8.png" height="50%" />
 </td>
 </tr>
 <tr>
 <td colspan=2>
 Just for fun I want to compile my code in Java1.5:
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/9.png"  />
+<img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/9.png"  />
 </td>
 <td></td>
 <td></td>
@@ -259,7 +259,7 @@ Just for fun I want to compile my code in Java1.5:
 <tr>
 <td colspan=3>
 Start the program is possible independently:
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/10.png"  />
+<img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/10.png"  />
 </td>
 </tr>
 <tr>
@@ -285,14 +285,14 @@ After <i>mvn install</i>, do a mvn jetty:run and open your browser http://localh
 </tr>
 <tr>
 <td colspan=3>
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/11.png"  />
+<img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/11.png"  />
 </td>
 </tr>
 <tr>
 <td colspan=3>
 It works, but how:
 <br>
-<img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/wikiPictures/maven/12.png"  />
+<img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/12.png"  />
 <br>
 So, all my project definitions contains the test plugin as dependencies. Let's include it in the simple-parent pom.xml. The will all herit from the parent pom.xml
 <br><br>
