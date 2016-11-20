@@ -87,12 +87,12 @@ How many percent of code is executed while automated tests are running.		Helps o
        -   	Non remediation function (fix immediately,not later)
        -	Index density:
 
-    <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/SQALE.png" width="650"        height="225" />
+    <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/SQALE.png" width="650"        height="225" />
     
     -	Conformity rules in order to meet the SQALE method
     -	Example for java language:
 
-  <img src="C:/Users/antoine/Desktop/LABTRAINING/ListDocs/codeQuality/java.png" width="700"        height="300" />
+  <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/codeQuality/java.png" width="700"        height="300" />
 
 ###<a id="chapter-5">   [5. List of tools ](#chapter-5)</a>###
 
