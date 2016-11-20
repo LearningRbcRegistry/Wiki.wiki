@@ -83,7 +83,7 @@
 
 - Exemple:
 
-![header2.png](C:/Users/antoine/Desktop/LABTRAINING/ListDocs/webprinciples/header2.png "")
+![header2.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/webprinciples/header2.png "")
 
 
 - Available Response Header:
@@ -125,7 +125,7 @@
 | […](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) |   |
 
 
-### <a id="chapter-2"></a>2. HTTPS ![URL.png] (C:/Users/antoine/Desktop/LABTRAINING/ListDocs/webprinciples/URL.png "") <a id="chapter-2"></a>###
+### <a id="chapter-2"></a>2. HTTPS ![URL.png] (https://github.com/LearningRbcRegistry/WikiPictures/blob/master/webprinciples/URL.png "") <a id="chapter-2"></a>###
 
 HTTP protocol doesn&#39;t encrypt data&#39;s between the Client&#39;s Browser and the Server.
 
@@ -135,7 +135,7 @@ HTTPS = HTTP + SSL(TLS)
 
 Server and client share a secure secret key. Only them knows the decrypting key.SSL protocol is encapsulating http protocol informations. SSL certificates link Domain Name + Server Name + Host name together. SSL certificates link enterprise name and address.
 
-![HTTPSchema.png](C:/Users/antoine/Desktop/LABTRAINING/ListDocs/webprinciples/HTTPSchema.png "")
+![HTTPSchema.png](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/webprinciples/HTTPSchema.png "")
 
 #####<a id="chapter-2b">b.    Pro and cons </a>#####
 
