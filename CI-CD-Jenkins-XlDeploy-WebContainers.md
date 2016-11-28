@@ -52,7 +52,7 @@ ___
 
 -	We are no more talking to deployment in staging… but now let’s deploy to production:
  
-![continuousDeployment.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCocontinuousDeployment.png "")
+![continuousDeployment.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/continuousDeployment.png "")
 
 -	Requires collaboration between Development team and support team
 
@@ -79,7 +79,7 @@ ___
     -	Parallel work is possible
     -	Input are possible (Do you approve this deployment?)
     
-![ContinuousIntegrationJenkins.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoContinuousIntegrationJenkins.png "")
+![ContinuousIntegrationJenkins.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/ContinuousIntegrationJenkins.png "")
 
 ###       4 Groovy
 
@@ -189,28 +189,28 @@ ___
     
 -    Configure NodeJS (Jenkins-> Configuration)
 
-![NodeJs.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoNodeJs.png "")
+![NodeJs.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/NodeJs.png "")
 
 -    Configure JDK Path
 
-![jdk.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCojdk.png "")
+![jdk.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/jdk.png "")
 
 -    Configure Maven Path
 
-![maven.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndComaven.png "")
+![maven.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/maven.png "")
 
 -	Configure Shell and Configure XlDeploy:
 
-![shellXlDeploy.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoshellXlDeploy.png "")
+![shellXlDeploy.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/shellXlDeploy.png "")
 
 -	Light Pipeline for the Backend Project:
     -	Define a pipeline that retrieve the project in git and build a  mvn package:
 
-![pipelineBackend.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCopipelineBackend.png "")
+![pipelineBackend.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/pipelineBackend.png "")
 
 -    The build result is the following (blue = success): 
 
-![succes1.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCosucces1.png "")
+![succes1.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/succes1.png "")
 
 
 The build can be automated with the Help from git that can communicate to Jenkins at each commit in git. In the Lab, due to firewall issues, they are polling git each 5 minutes.
@@ -222,11 +222,11 @@ The build can be automated with the Help from git that can communicate to Jenkin
     -	JDK is mapped to our local JDK installation (already configured in Jenkins global     configuration)
     -	Configure the XL Deploy post build action:
 
-![XlDeployPlugin.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoXlDeployPlugin.png "")
+![XlDeployPlugin.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/XlDeployPlugin.png "")
 
 - 	It should be possible to upload the created “dar” file to  XLDeploy. This is not working due to restriction accesses on the used computer. 
 
-![uploadIssue.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCouploadIssue.png "")
+![uploadIssue.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/uploadIssue.png "")
 
 -	A DAR file is generated. We will include it manually in Deploy IT.
 
@@ -235,12 +235,12 @@ The build can be automated with the Help from git that can communicate to Jenkin
 
 The final result is the following:
 
-![succes1.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCosucces2.png "")
+![succes1.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/succes2.png "")
 
 -    But what does this job contains?
     -	First remind that nodeJs is installed.
 
-![npmpipeline.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndConpmpipeline.png "")
+![npmpipeline.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/npmpipeline.png "")
 
 The project is build in the Jenkins webapp folder. This is not the goal of a pipeline, but through “gulp” we have launched the front end.
 
@@ -253,7 +253,7 @@ In order to be able to deploy the front end project, it has been necessary to re
         -	Create a package: Redirect to the War file existing in webapps from tomcat
 
 
-![xlDeployPackage.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoxlDeployPackage.png "")
+![xlDeployPackage.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/xlDeployPackage.png "")
 
 -	Create a receiving infrastructure: In our case a Tomcat that run as a service.
     -	Tab Repository, create the following:	
@@ -264,28 +264,28 @@ In order to be able to deploy the front end project, it has been necessary to re
     -	Rightclic on LocalInfra, new, tomcat,server.
 
 
-![localServer2.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndColocalServer2.png "")
+![localServer2.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/localServer2.png "")
 
 [More details about commands.](https://tomcat.apache.org/tomcat-7.0-doc/windows-service-howto.html "")
 
-![XlInfra1.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoXlInfra1.png "")
+![XlInfra1.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/XlInfra1.png "")
 
 -	Now Create an environment (right green panel)
     -	Name it “local” and point to the created container “localInfra’
 -	 Drag and drop your application in the central left panel. Do the same for the wished environment.
 -	And execute the deployment:
 
-![xldeployment1.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoxldeployment1.png "")
+![xldeployment1.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/xldeployment1.png "")
 
-![xldeployment2.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoxldeployment2.png "")
+![xldeployment2.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/xldeployment2.png "")
 
 -    Start your application
 
-![xlstart.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoxlstart.png "")
+![xlstart.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/xlstart.png "")
 
 -	My Application is up and running:
 
-![xlsucces.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCoxlsucces.png "")
+![xlsucces.png](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/xlsucces.png "")
 
 
 **- Conclusion**
