@@ -52,7 +52,7 @@ ___
 
 -	We are no more talking to deployment in staging… but now let’s deploy to production:
  
-![](https://github.com/LearningRbcRegistry/WikiPictures/tree/master/JenkinsAndCo/continuousDeployment.png)
+![](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/JenkinsAndCo/continuousDeployment.png)
  <img src="https://github.com/LearningRbcRegistry/WikiPictures/blob/master/maven/2.png" />
 
 
