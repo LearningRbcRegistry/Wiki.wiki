@@ -58,7 +58,8 @@ code > span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Inf
 <li><a href="#templates">Utilisation des templates</a></li>
 <li><a href="#jpa">Utilisation de JPA &amp; Hibernate</a></li>
 <li><a href="#rest">REST</a></li>
-<li><a href="#springboot">Spring Boot - Premiers pas</a></li>
+<li><a href="#springboot">Spring Boot</a></li>
+<li><a href="#springbatch">Spring Batch</a></li>
 </ul>
 <h2 id="base-de-données"><a name="bdd"></a>Base De Données</h2>
 <h3 id="téléchargement">Téléchargement</h3>
@@ -526,5 +527,73 @@ spring.datasource.driverClassName=org.hsqldb.jdbcDriver</code></pre>
 <blockquote>
 <p>Nous en profitons pour demander l'affichage des requêtes sql exécutées par Hibernate (indispensable pour débugger)</p>
 </blockquote>
+<h2 id="spring-batch"><a name="springbatch"></a>Spring Batch</h2>
+<h3 id="objectif-1">Objectif</h3>
+<p>Nous allons utiliser pring Batch afin de nettoyer un fichier de log d'un serveur web et d'en insérer les informations pertinentes dans une base de données (en mémoire).</p>
+<h3 id="configuration">Configuration</h3>
+<p>Nous allons utiliser Spring Boot afin de simplifier le paramétrage du l'environnement technique de l'environnement (notamment la datasource)</p>
+<p>Afin de nous simplifier la tâche, nous allons nous inspirer de l'exemple mis à disposition de SPring. <a href="https://codeload.github.com/spring-guides/gs-batch-processing/zip/master">Téléchargez le</a> et importez le dans Eclipse.</p>
+<h3 id="a-faire">A faire</h3>
+<p>Ce <a href="https://s3-eu-west-1.amazonaws.com/com.retengr.depot/RBC-WORKSHOP/nasa2.log.zip">fichier de log</a> contenant les données qui vont être utilisées en entrée du batch. Ce fichier contient 200000 entrées. Sur le volume de données en entrée, nous souhaitons ne garder que les informations suivantes:</p>
+<ul>
+<li>L'adresse IP de l'utilisateur (ou le nom DNS)</li>
+<li>L'URL qu'il a sollicité</li>
+</ul>
+<p>Parmis les lignes seules celles qui ont donné lieu à une réponse de la part du serveur (code retour commençant par 200) seront prises en compte.</p>
+<p>Une fois dézippé, le fichier de log sera copié dans le répertoire <code>resources</code> de l'application.</p>
+<ul>
+<li>Ouvrez le fichier <code>resources/schema-all.sql</code>. Ce fichier est utilisé par la datasource afin de recréer le schéma de la base de données qui va être créée par la base (<em>inmemory</em>)</li>
+</ul>
+<div class="sourceCode"><pre class="sourceCode sql"><code class="sourceCode sql"><span class="kw">DROP</span> <span class="kw">TABLE</span> <span class="fu">log</span> <span class="kw">IF</span> <span class="kw">EXISTS</span>;
+
+<span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="fu">log</span>  (
+    <span class="kw">id</span> BIGINT IDENTITY <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+    IP <span class="dt">VARCHAR</span>(<span class="dv">60</span>),
+    URL <span class="dt">VARCHAR</span>(<span class="dv">200</span>)
+);</code></pre></div>
+<ul>
+<li>Supprimez la classe <code>Personne``, et créez une classe</code>LogItem``` qui permettra de mapper les informations contenus sur une ligne de notre fichier de log</li>
+</ul>
+<div class="sourceCode"><pre class="sourceCode java"><code class="sourceCode java"><span class="kw">public</span> <span class="kw">class</span> LogItem {
+    <span class="kw">private</span> String ip;
+    <span class="kw">private</span> String url;
+    <span class="kw">private</span> String coderetour;
+
+    <span class="co">// Informations non pertinentes qui doivent être mappées, mais qui ne seront pas utilisées ici</span>
+    <span class="kw">private</span> String ELEM2; 
+    <span class="kw">private</span> String ELEM3;
+    <span class="kw">private</span> String ELEM4;
+    <span class="kw">private</span> String ELEM1;
+    <span class="kw">private</span> String ELEM7;
+    <span class="co">// ...</span>
+}</code></pre></div>
+<ul>
+<li><p>Modifiez la classe <code>BatchConfiguration</code>et adaptez les méthodes suivantes:</p>
+<ul>
+<li><p><code>reader()</code>: Analyse les données en entrée (attention, le séparateur est maintenatn un espace), et de le mapper sur une objet de type <code>LogItem</code></p></li>
+<li><p><code>writer()</code>: à partir des propriétés d'un <code>LogItem</code>, enrichissez la table précédemmetn créée</p></li>
+<li><p><code>processor</code>: Que devez vous faire ?</p></li>
+</ul></li>
+<li><p>Crééez une classe <code>LogItemProcessor</code> qui filtrera les <code>LogItem</code> (si la méthode <code>process</code> retourne null, le logitem ne sera pas envoyé au writer)</p></li>
+<li><p>Analysez la classe <code>JobCompletionNotificationListener</code>qui sera solicitée à la fin du traitement. Adaptez son code de la façon suivante:</p></li>
+</ul>
+<div class="sourceCode"><pre class="sourceCode java"><code class="sourceCode java"><span class="fu">@Override</span>
+    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">afterJob</span>(JobExecution jobExecution) {
+        <span class="kw">if</span>(jobExecution.<span class="fu">getStatus</span>() == BatchStatus.<span class="fu">COMPLETED</span>) {
+            log.<span class="fu">info</span>(<span class="st">&quot;!!! JOB FINISHED! Time to verify the results&quot;</span>);
+            String sql = <span class="st">&quot;SELECT count(*) FROM log&quot;</span>;
+
+            <span class="dt">int</span> count = jdbcTemplate.<span class="fu">queryForObject</span>(
+                    sql, <span class="kw">new</span> Object[] {  }, Integer.<span class="fu">class</span>);
+
+            
+            
+            log.<span class="fu">info</span>(<span class="st">&quot;Found &lt;&quot;</span> + count + <span class="st">&quot;&gt; corresponding requests in the database.&quot;</span>);
+
+
+        }</code></pre></div>
+<h2 id="jms"><a name="jms"></a>JMS</h2>
+<h2 id="jmx"><a name="jmx"></a>JMX</h2>
 </body>
 </html>
+
