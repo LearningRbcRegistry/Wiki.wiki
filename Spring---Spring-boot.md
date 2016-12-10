@@ -3,7 +3,7 @@ tuto and projects:
 ------------
 Training Spring (it was in french): http://rbc.labs.retengr.com/
 Final training package: https://github.com/LearningRbcRegistry/WikiPictures/blob/master/Workshop%2BJava%2B-%2BRETENGR.zip
-
+-----------------------------
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
