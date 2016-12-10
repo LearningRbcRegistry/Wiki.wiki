@@ -1,7 +1,7 @@
 [Doc own training](https://github.com/LearningRbcRegistry/WikiPictures/blob/master/Spring.docx)
 tuto and projects:
 ------------
-Training Spring (trainer web page is in french, sorry):
+Training Spring (it was in french): http://rbc.labs.retengr.com/
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -60,7 +60,11 @@ code > span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Inf
 <li><a href="#rest">REST</a></li>
 <li><a href="#springboot">Spring Boot</a></li>
 <li><a href="#springbatch">Spring Batch</a></li>
+<li><a href="#jms">JMS</a></li>
+<li><a href="#jmx">JMX</a></li>
+<li><a href="#api">API D'administration</a></li>
 </ul>
+<p><a href="https://s3-eu-west-1.amazonaws.com/com.retengr.depot/RBC-WORKSHOP/Workshop+Java+-+RETENGR.zip">Télécharger les ressources de la formation</a></p>
 <h2 id="base-de-données"><a name="bdd"></a>Base De Données</h2>
 <h3 id="téléchargement">Téléchargement</h3>
 <p>La base de données que nous allons utiliser est HSQLDB. Téléchargez là <a href="https://s3-eu-west-1.amazonaws.com/com.retengr.depot/RBC-WORKSHOP/database.tar.gz">ici</a></p>
@@ -593,7 +597,116 @@ spring.datasource.driverClassName=org.hsqldb.jdbcDriver</code></pre>
 
         }</code></pre></div>
 <h2 id="jms"><a name="jms"></a>JMS</h2>
+<h3 id="objectif-2">Objectif</h3>
+<p>Nous souhaitons Rajouter une fonctionalité d'audit à notre application. Cette fonctionalité consiste à tracer l'ensemble des actions d'un utilisateur ainsi que les performance (temps de traitement).</p>
+<h3 id="modification-du-schéma">Modification du schéma</h3>
+<ul>
+<li>Utilisez le fichier <code>resources/data.sql</code> suivant:</li>
+</ul>
+<div class="sourceCode"><pre class="sourceCode sql"><code class="sourceCode sql"><span class="kw">DROP</span> <span class="kw">TABLE</span> COMPTE <span class="kw">if</span> <span class="kw">exists</span>;
+<span class="kw">DROP</span> <span class="kw">TABLE</span> CLIENT  <span class="kw">if</span> <span class="kw">exists</span>;
+<span class="kw">DROP</span> <span class="kw">TABLE</span> AUDIT_LOG  <span class="kw">if</span> <span class="kw">exists</span>;
+<span class="kw">DROP</span> <span class="kw">SEQUENCE</span> hibernate_sequence  <span class="kw">if</span> <span class="kw">exists</span>;
+
+<span class="kw">create</span> <span class="kw">sequence</span> hibernate_sequence <span class="kw">start</span> <span class="kw">with</span> <span class="dv">1</span> <span class="kw">increment</span> <span class="kw">by</span> <span class="dv">1</span>
+<span class="kw">create</span> <span class="kw">table</span> audit_log (<span class="kw">id</span> bigint <span class="kw">not</span> <span class="kw">null</span>, user_id <span class="dt">varchar</span>(<span class="dv">255</span>), description <span class="dt">varchar</span>(<span class="dv">255</span>), <span class="dt">date</span> <span class="dt">date</span>, duration <span class="dt">integer</span> <span class="kw">not</span> <span class="kw">null</span>, <span class="kw">primary</span> <span class="kw">key</span> (<span class="kw">id</span>))
+<span class="kw">create</span> <span class="kw">table</span> client (<span class="kw">id</span> bigint <span class="kw">not</span> <span class="kw">null</span>, nom <span class="dt">varchar</span>(<span class="dv">255</span>), prenom <span class="dt">varchar</span>(<span class="dv">255</span>), <span class="kw">primary</span> <span class="kw">key</span> (<span class="kw">id</span>))
+<span class="kw">create</span> <span class="kw">table</span> compte (<span class="kw">id</span> bigint <span class="kw">not</span> <span class="kw">null</span>, description <span class="dt">varchar</span>(<span class="dv">255</span>), numero <span class="dt">varchar</span>(<span class="dv">255</span>), solde <span class="dt">double</span> <span class="kw">not</span> <span class="kw">null</span>, <span class="kw">primary</span> <span class="kw">key</span> (<span class="kw">id</span>))</code></pre></div>
+<blockquote>
+<p>Ce fichier est utilisé au moment de l'initialisation de la datasource par défaut de spring boot.</p>
+</blockquote>
+<ul>
+<li>Utilisez le fichier <code>resources/data.sql</code> suivant.</li>
+</ul>
+<div class="sourceCode"><pre class="sourceCode sql"><code class="sourceCode sql"><span class="kw">INSERT</span> <span class="kw">INTO</span> CLIENT (<span class="kw">ID</span>, NOM, PRENOM) <span class="kw">VALUES</span> (<span class="st">&#39;1&#39;</span>, <span class="st">&#39;Zidane&#39;</span>, <span class="st">&#39;Zinedine&#39;</span> );   
+<span class="kw">INSERT</span> <span class="kw">INTO</span> CLIENT (<span class="kw">ID</span>, NOM, PRENOM) <span class="kw">VALUES</span> (<span class="st">&#39;2&#39;</span>, <span class="st">&#39;Platini&#39;</span>, <span class="st">&#39;Michel&#39;</span> );
+<span class="kw">INSERT</span> <span class="kw">INTO</span> CLIENT (<span class="kw">ID</span>, NOM, PRENOM) <span class="kw">VALUES</span> (<span class="st">&#39;3&#39;</span>, <span class="st">&#39;Papin&#39;</span>, <span class="st">&#39;Jean-Pierre&#39;</span> );
+    
+<span class="kw">INSERT</span> <span class="kw">INTO</span> COMPTE (<span class="kw">ID</span>, NUMERO, SOLDE, DESCRIPTION) <span class="kw">VALUES</span> (<span class="st">&#39;5&#39;</span>, <span class="dv">1000</span>,<span class="dv">10000</span>,<span class="st">&#39;Compte Courant&#39;</span> );
+<span class="kw">INSERT</span> <span class="kw">INTO</span> COMPTE (<span class="kw">ID</span>, NUMERO, SOLDE, DESCRIPTION) <span class="kw">VALUES</span> (<span class="st">&#39;1&#39;</span>, <span class="dv">1001</span>,<span class="dv">20000</span>,<span class="st">&#39;Compte Courant&#39;</span> );
+<span class="kw">INSERT</span> <span class="kw">INTO</span> COMPTE (<span class="kw">ID</span>, NUMERO, SOLDE, DESCRIPTION) <span class="kw">VALUES</span> (<span class="st">&#39;2&#39;</span>, <span class="dv">1002</span>,<span class="dv">30000</span>,<span class="st">&#39;Compte Courant&#39;</span> );
+<span class="kw">INSERT</span> <span class="kw">INTO</span> COMPTE (<span class="kw">ID</span>, NUMERO, SOLDE, DESCRIPTION) <span class="kw">VALUES</span> (<span class="st">&#39;3&#39;</span>, <span class="dv">1003</span>,<span class="dv">1000</span>,<span class="st">&#39;livret A&#39;</span> );</code></pre></div>
+<h3 id="jpa">JPA</h3>
+<ul>
+<li>Créez un nouvel objet persistent <code>com.retengr.modele.AuditLog</code>. Cet objet contiendra l'ensemble des informations d'audit (description, timestamp,userid,duree) , et sera mappé sur la table précédemment créée.</li>
+<li>Modifiez l'ensemble de vos classes persistentes pour préciser à Hibernate qu'il aura la responsabilité de gérer la clé primaire des objets qu'il sauvera dans la base. On utilisera un mécanisme de séquence pour cela (cf schéma de la base précédemment créé)</li>
+</ul>
+<div class="sourceCode"><pre class="sourceCode java"><code class="sourceCode java"><span class="fu">@Id</span>
+<span class="fu">@GeneratedValue</span>(strategy = GenerationType.<span class="fu">SEQUENCE</span>)
+<span class="kw">private</span> Long id;
+    </code></pre></div>
+<h3 id="jms-1">JMS</h3>
+<blockquote>
+<p>La solution de cet exercice est 13-SPRINGBOOT-BANQUE-JMS</p>
+</blockquote>
+<blockquote>
+<p><a href="https://s3-eu-west-1.amazonaws.com/com.retengr.depot/RBC-WORKSHOP/12-SPRINGBOOT-BANQUE.zip">Télécharger le projet de départ</a></p>
+</blockquote>
+<ul>
+<li>Rajoutez une dépendance vers le starter <code>active-mq</code> dans le <code>pom.xml</code></li>
+</ul>
+<div class="sourceCode"><pre class="sourceCode xml"><code class="sourceCode xml">        <span class="kw">&lt;dependency&gt;</span>
+            <span class="kw">&lt;groupId&gt;</span>org.springframework.boot<span class="kw">&lt;/groupId&gt;</span>
+            <span class="kw">&lt;artifactId&gt;</span>spring-boot-starter-activemq<span class="kw">&lt;/artifactId&gt;</span>
+        <span class="kw">&lt;/dependency&gt;</span></code></pre></div>
+<blockquote>
+<p>Afin d'activer JMS dans votre application, il est nécessaire de rajouter l'annotation <span class="citation">@EnableJms</span> sur la classe de votre main</p>
+</blockquote>
+<div class="sourceCode"><pre class="sourceCode java"><code class="sourceCode java">
+<span class="fu">@SpringBootApplication</span>
+<span class="fu">@EnableJms</span>
+<span class="kw">public</span> <span class="kw">class</span> Application {
+ <span class="co">// ...</span>
+}</code></pre></div>
+<ul>
+<li>Créez un bean spring <code>Audit</code>. Ce bean pourra être injecté dans les classes qui souhaitent l'utiliser:</li>
+</ul>
+<pre><code>package com.retengr.service;
+
+import javax.jms.Queue;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jms.core.JmsMessagingTemplate;
+import org.springframework.stereotype.Component;
+
+@Component
+public class AuditImpl implements Audit{
+    // ...
+
+    public void log(String msg) {
+    // Send message using JMS
+    }
+
+}</code></pre>
+<p>Vous vous inspirerez de cet <a href="https://github.com/spring-projects/spring-boot/tree/master/spring-boot-samples/spring-boot-sample-activemq/src/main/java/sample/activemq">exemple</a> afin de l'implémenter.</p>
+<ul>
+<li>Implémentez un bean Spring qui consomera le message. Quand vous aurez vérifiez que le message est bien reçu. Stockez-le dans la base de données en utilisant JPA et la classe <code>AuditLog</code> précédemment créee.</li>
+</ul>
 <h2 id="jmx"><a name="jmx"></a>JMX</h2>
+<blockquote>
+<p>La solution de cet exercice est 13-SPRINGBOOT-BANQUE-JMS</p>
+</blockquote>
+<h3 id="objectif-3">Objectif</h3>
+<p>Nous allons mettre en place un système de gestion de profil et de droit d'accès pour notre application bancaire.</p>
+<p>Pour cela, nous allons implémenter une composant d'administration MBEAN. Nous utiliserons la <a href="http://docs.oracle.com/javase/7/docs/technotes/guides/management/jconsole.html">JConsole</a> afin d'utiliser ce composant.</p>
+<h3 id="gestion-du-profil">Gestion du profil</h3>
+<ul>
+<li><p>Rajoutez une propriété <code>onlyPositive</code>de type <code>boolean</code> dans la classe <code>BanqueImpl</code></p></li>
+<li><p>Si <code>onlyPositive == true</code>, seuls les comptes ayant un solde positifs seront retournés. La requête JPQL a exécuter est <code>from Compte c where c.solde &gt; 0</code></p></li>
+</ul>
+<h3 id="profilemanagermbean">ProfileManagerMBean</h3>
+<p>Implémentez un MBean permettant de modifier la propriété <code>onlyPositive</code> précédemment créée. La modification de la propriété du MBean donnera lieu à une entrée dans la table d'audit !</p>
+<div class="sourceCode"><pre class="sourceCode java"><code class="sourceCode java"><span class="fu">@Component</span>
+<span class="fu">@ManagedResource</span>(objectName = <span class="st">&quot;com.retengr:type=rbcprofile&quot;</span>, description = <span class="st">&quot;RBC Profile Bean&quot;</span>)
+<span class="kw">public</span> <span class="kw">class</span> ProfileManager <span class="kw">implements</span> ProfileManagerMBean {
+    <span class="co">// ???</span>
+}</code></pre></div>
+<h2 id="api-dadministration"><a name="api"></a>API d'administration</h2>
+<p>Mettez en place une API REST permettant d'administrer votre application bancaire:</p>
+<ul>
+<li>Modifier le paramétrage de <code>onlyPositive</code></li>
+<li>Visualiser la table d'audit</li>
+</ul>
 </body>
 </html>
 
